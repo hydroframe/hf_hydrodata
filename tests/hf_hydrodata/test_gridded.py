@@ -1301,7 +1301,7 @@ def test_huc_border():
     data = gr.get_gridded_data(options)
     assert math.isnan(data[0, 0, 0])
 
-
+@pytest.mark.private_dataset
 def test_noaa_precip():
     """Unit test NOAA precip"""
     bounds = [1000, 1000, 1005, 1005]
@@ -1316,7 +1316,7 @@ def test_noaa_precip():
     assert data.shape == (2, 5, 5)
     assert round(data[0, 0, 0], 3) == 0.653
 
-
+@pytest.mark.private_dataset
 def test_noaa_temp():
     """Unit test NOAA air_temp data."""
     bounds = [1000, 1000, 1005, 1005]
