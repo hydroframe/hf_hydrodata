@@ -558,7 +558,7 @@ def _download_file_for_gridded_file(
                 f"Only 2D data supported in .tiff files. The variable '{variable}' contains 3D data."
             )
 
-    run_remote = not os.path.exists(HYDRODATA)
+    run_remote = True
     if run_remote:
         # make the API call to query the data and stream directly into the file_path
         options["format"] = format_option
@@ -1472,7 +1472,7 @@ def get_raw_file(filepath: str, *args, **kwargs):
         # The filter options are just named parameters in the argument list
         options = kwargs
 
-    run_remote = not os.path.exists(HYDRODATA)
+    run_remote = True
 
     if run_remote:
         _write_file_from_api(filepath, options)
@@ -2081,7 +2081,7 @@ def _get_gridded_data_from_api(options, file_path: str = None):
     -------
     numpy array of the requested data or None if running locally or if a file_path is specified.
     """
-    run_remote = not os.path.exists(HYDRODATA)
+    run_remote = True
     if run_remote:
         if options.get("period") and not options.get("temporal_resolution"):
             options["period"] = options["temporal_resolution"]
